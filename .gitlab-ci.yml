@@ -1,0 +1,75 @@
+---
+variables:
+  # renovate: datasource=github-releases depName=MagicMirrorOrg/MagicMirror
+  MAGICMIRROR_VERSION: "v2.33.0"
+
+.rules_changes: &rules_changes
+  changes:
+    paths:
+      - "Containerfile"
+      - ".gitlab-ci.yml"
+      - "modules-list.json"
+
+.default-rules: &default-rules
+  - if: $CI_PIPELINE_SOURCE == "schedule"
+    when: never
+  - if: $CI_COMMIT_BRANCH
+    <<: *rules_changes
+
+include:
+  # renovate: datasource=gitlab-tags depName=components/buildah registryUrl=https://gitlab.example.com
+  - component: $CI_SERVER_FQDN/components/buildah/build@v1.1.2
+    inputs:
+      job-prefix: "$CI_COMMIT_SHORT_SHA"
+      job-stage: build
+      job-tags:
+        - buildah
+      job-rules: *default-rules
+      BUILDAH_BUILD_CONTAINERFILE: "Containerfile"
+      IMAGE_NAME: "$CI_PROJECT_TITLE"
+      IMAGE_VERSION: "$MAGICMIRROR_VERSION"
+      BUILDAH_STORAGE_DRIVER: "overlay"
+
+  # renovate: datasource=gitlab-tags depName=components/buildah registryUrl=https://gitlab.example.com
+  - component: $CI_SERVER_FQDN/components/buildah/push@v1.1.2
+    inputs:
+      job-prefix: "$CI_COMMIT_SHORT_SHA"
+      job-stage: release
+      job-tags:
+        - buildah
+      job-rules:
+        - if: $CI_PIPELINE_SOURCE == "schedule"
+          when: never
+        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+          <<: *rules_changes
+      PULL_IMAGE_NAME: "$CI_PROJECT_TITLE"
+      PULL_IMAGE_TAG: "$CI_COMMIT_SHORT_SHA"
+      PUSH_REGISTRY_AUTH_FILE: "$HARBOR_AUTH_FILE"
+      PUSH_IMAGE_REGISTRY: "$HARBOR_REGISTRY_LOCAL"
+      PUSH_IMAGE_NAME: "$CI_PROJECT_TITLE"
+      PUSH_EXTRA_IMAGE_TAGS: >-
+        "$MAGICMIRROR_VERSION"
+      BUILDAH_STORAGE_DRIVER: "overlay"
+
+  # renovate: datasource=gitlab-tags depName=components/renovate registryUrl=https://gitlab.example.com
+  - component: $CI_SERVER_FQDN/components/renovate/validate@v1.0.6
+    inputs:
+      job-prefix: "$CI_COMMIT_SHORT_SHA"
+      job-stage: validate
+
+  # renovate: datasource=gitlab-tags depName=components/renovate registryUrl=https://gitlab.example.com
+  - component: $CI_SERVER_FQDN/components/renovate/renovate@v1.0.6
+    inputs:
+      job-prefix: "$CI_COMMIT_SHORT_SHA"
+      job-stage: build
+
+stages: [validate, build, test, release]
+
+test-magicmirror:
+  image:
+    name: "$CI_REGISTRY_IMAGE/$CI_PROJECT_TITLE:$CI_COMMIT_SHORT_SHA"
+    entrypoint: [""]
+  stage: test
+  rules: *default-rules
+  script:
+    -  cd /opt/app-root/src && /usr/bin/npm run config:check

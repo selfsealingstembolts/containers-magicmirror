@@ -1,0 +1,59 @@
+{
+  "modules": [
+    {
+      "name": "MMM-HomeAssistantDisplay",
+      "url": "https://github.com/wonderslug/MMM-HomeAssistantDisplay.git",
+      "branch": "main"
+    },
+    {
+      "name": "MMM-Wallpaper",
+      "url": "https://github.com/kolbyjack/MMM-Wallpaper.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-Remote-Control",
+      "url": "https://github.com/jopyth/MMM-Remote-Control.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-ModuleScheduler",
+      "url": "https://github.com/ianperrin/MMM-ModuleScheduler.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-pages",
+      "url": "https://github.com/edward-shen/MMM-pages.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-page-indicator",
+      "url": "https://github.com/edward-shen/MMM-page-indicator.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-OnSpotify",
+      "url": "https://github.com/Fabrizz/MMM-OnSpotify.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-MQTTBridge",
+      "url": "https://github.com/Tom-Hirschberger/MMM-MQTTbridge.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-AccuWeatherForecastDeluxe",
+      "url": "https://github.com/maxbethge/MMM-AccuWeatherForecastDeluxe.git",
+      "branch": "main"
+    },
+    {
+      "name": "MMM-OpenWeatherForecast",
+      "url": "https://github.com/Tom-Hirschberger/MMM-OpenWeatherForecast.git",
+      "branch": "master"
+    },
+    {
+      "name": "MMM-OnSpotify",
+      "url": "https://github.com/Fabrizz/MMM-OnSpotify.git",
+      "branch": "master"
+    }
+  ]
+}

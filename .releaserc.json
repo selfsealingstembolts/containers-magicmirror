@@ -1,0 +1,5 @@
+{
+  "branches": ["main"],
+
+  "extends": ["@semantic-release/gitlab-config"]
+}
